@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ksBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131628"/>
+      <stop offset="100%" stop-color="#0d0f1a"/>
+    </linearGradient>
+    <linearGradient id="ksGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9b7bff"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ksBg)"/>
+  <ellipse cx="32" cy="34" rx="23" ry="11" transform="rotate(-18 32 34)" fill="none" stroke="url(#ksGrad)" stroke-width="2.2" opacity="0.85"/>
+  <text x="31" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="24" letter-spacing="-1" fill="#f5f2eb">KS</text>
+  <path d="M48 16l1.5 3.5L53 21l-3.5 1.5L48 26l-1.5-3.5L43 21l3.5-1.5z" fill="#f6b978"/>
+</svg>
