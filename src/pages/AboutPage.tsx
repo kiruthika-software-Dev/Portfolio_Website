@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { profile } from '../data/profile'
 
 export function AboutPage() {
@@ -105,10 +106,10 @@ export function AboutPage() {
 
       <section className="about-next">
         <h2>From software foundations to intelligent applications.</h2>
-        <a href="/projects">
+        <Link to="/projects">
           View projects
           <ArrowUpRight size={20} />
-        </a>
+        </Link>
       </section>
     </div>
   )

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { skillCategories } from '../data/profile'
 
 export function SkillsPage() {
@@ -43,10 +44,10 @@ export function SkillsPage() {
 
       <section className="skills-next">
         <h2>Growing from software engineering into AI.</h2>
-        <a href="/projects">
+        <Link to="/projects">
           Explore projects
           <ArrowUpRight size={20} />
-        </a>
+        </Link>
       </section>
     </div>
   )

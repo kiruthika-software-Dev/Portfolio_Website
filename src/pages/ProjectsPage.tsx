@@ -48,7 +48,7 @@ export function ProjectsPage() {
 
       <section className="projects-next">
         <h2>AI and software projects will be added when they are ready to share.</h2>
-        <a href="/contact">Start a conversation</a>
+        <Link to="/contact">Start a conversation</Link>
       </section>
     </div>
   )

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { profile } from '../data/profile'
 
 export function ExperiencePage() {
@@ -97,10 +98,10 @@ export function ExperiencePage() {
 
       <section className="experience-next">
         <h2>More roles and verified outcomes belong here next.</h2>
-        <a href="/projects">
+        <Link to="/projects">
           Explore projects
           <ArrowUpRight size={20} />
-        </a>
+        </Link>
       </section>
     </div>
   )

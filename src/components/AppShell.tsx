@@ -245,12 +245,12 @@ export function AppShell({ children }: AppShellProps) {
             <div className="loader-center">
               <div className="loader-logo-frame">
                 <img
-                  src="/brand/ks-logo-dark-inspired.png"
+                  src={`${import.meta.env.BASE_URL}brand/ks-logo-dark-inspired.png`}
                   alt=""
                   className="loader-logo-img loader-logo-dark"
                 />
                 <img
-                  src="/brand/ks-logo-light-vibe.png"
+                  src={`${import.meta.env.BASE_URL}brand/ks-logo-light-vibe.png`}
                   alt=""
                   className="loader-logo-img loader-logo-light"
                 />
@@ -299,12 +299,12 @@ export function AppShell({ children }: AppShellProps) {
           >
             <span className="brand-logo-wrap">
               <img
-                src="/brand/ks-logo-dark-inspired.png"
+                src={`${import.meta.env.BASE_URL}brand/ks-logo-dark-inspired.png`}
                 alt=""
                 className="brand-logo-img brand-logo-dark"
               />
               <img
-                src="/brand/ks-logo-light-vibe.png"
+                src={`${import.meta.env.BASE_URL}brand/ks-logo-light-vibe.png`}
                 alt=""
                 className="brand-logo-img brand-logo-light"
               />

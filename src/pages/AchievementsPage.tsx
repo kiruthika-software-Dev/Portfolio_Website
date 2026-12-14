@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { certifications } from '../data/profile'
 
 export function AchievementsPage() {
@@ -56,10 +57,10 @@ export function AchievementsPage() {
 
       <section className="achievements-next">
         <h2>Build cloud and AI knowledge into practical work.</h2>
-        <a href="/projects">
+        <Link to="/projects">
           Explore projects
           <ArrowUpRight size={20} />
-        </a>
+        </Link>
       </section>
     </div>
   )
