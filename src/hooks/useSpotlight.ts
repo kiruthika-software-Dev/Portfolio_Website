@@ -1,4 +1,4 @@
-import type { CSSProperties, PointerEvent } from 'react'
+import type { PointerEvent } from 'react'
 import { useReducedMotion } from 'motion/react'
 
 export function useSpotlight() {
@@ -22,9 +22,4 @@ export function useSpotlight() {
     onPointerMove: handlePointerMove,
     onPointerLeave: handlePointerLeave,
   }
-}
-
-export type SpotlightStyle = CSSProperties & {
-  '--spot-x': string
-  '--spot-y': string
 }

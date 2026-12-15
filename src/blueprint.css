@@ -1263,6 +1263,7 @@ a {
 .skills-page,
 .projects-page,
 .project-detail-page,
+.project-detail,
 .achievements-page,
 .contact-page,
 .resume-page {
@@ -1280,6 +1281,242 @@ a {
   background: var(--surface-strong) !important;
   border-color: var(--hairline-strong) !important;
   color: var(--ink-primary) !important;
+}
+
+/* Keep the existing route layouts inside the active dark/light visual system. */
+.about-hero,
+.experience-hero,
+.skills-hero,
+.projects-hero,
+.achievements-hero,
+.contact-hero,
+.project-detail-hero {
+  color: var(--ink-primary);
+  border-color: var(--hairline);
+  background:
+    radial-gradient(ellipse 70% 90% at 88% 8%, var(--accent-soft), transparent 70%),
+    var(--bg-elevated);
+}
+
+.about-details,
+.experience-roles,
+.skills-grid,
+.project-list,
+.certification-grid,
+.contact-layout,
+.project-detail-section {
+  border-color: var(--hairline);
+  background: transparent;
+}
+
+.detail-block,
+.education-block,
+.interests-block,
+.timeline-section,
+.about-next,
+.experience-next,
+.skills-next,
+.projects-next,
+.achievements-next,
+.contact-direct,
+.contact-form,
+.project-overview,
+.project-features,
+.project-future,
+.project-tech,
+.project-evidence,
+.project-implementation {
+  color: var(--ink-primary);
+  border-color: var(--hairline);
+  background: var(--surface-strong);
+}
+
+.about-statement,
+.contact-intro,
+.skill-category,
+.certification-card,
+.project-card {
+  border-color: var(--hairline-strong) !important;
+}
+
+.about-next,
+.experience-next,
+.skills-next,
+.projects-next,
+.achievements-next {
+  min-height: 420px;
+}
+
+.timeline-section {
+  border-block: 1px solid var(--hairline);
+}
+
+.timeline-location,
+.timeline-summary,
+.timeline-period,
+.interest-columns div > span,
+.role-rail,
+.role-tech > p,
+.role-detail-heading,
+.project-detail-type,
+.project-detail-label,
+.project-card-main > p,
+.project-detail-section p,
+.project-detail-section li,
+.project-detail-section span,
+.project-detail-section strong,
+.certificate-issuer,
+.contact-detail-label,
+.form-status {
+  color: var(--ink-secondary);
+}
+
+.timeline::before,
+.timeline-tech span,
+.role-header,
+.role-tech,
+.role-details ul,
+.role-achievements,
+.project-detail-section,
+.project-features ul,
+.project-future ul,
+.project-implementation ul,
+.project-evidence > div > div,
+.project-tech span,
+.certification-card,
+.contact-socials,
+.contact-socials a,
+.contact-form label,
+.contact-email {
+  border-color: var(--hairline-strong);
+}
+
+.timeline-marker span {
+  border-color: var(--bg-elevated);
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.timeline-tech span,
+.role-tech span,
+.project-type,
+.project-evidence > div > div,
+.project-tech span,
+.certificate-skills span {
+  color: var(--ink-primary);
+  background: var(--bg-elevated);
+  border-color: var(--hairline-strong);
+}
+
+.skill-category-head,
+.skill-category ul,
+.skill-category li,
+.certificate-skills span {
+  border-color: var(--hairline);
+}
+
+.project-card-index,
+.certificate-index,
+.certificate-issuer {
+  color: var(--accent-primary);
+}
+
+.about-statement a,
+.contact-intro a,
+.contact-socials a,
+.certification-card a,
+.credential-pending {
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+}
+
+.about-statement a:hover,
+.contact-intro a:hover,
+.contact-socials a:hover,
+.certification-card a:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.timeline-heading p,
+.role-header p,
+.project-overview h2,
+.project-detail-type {
+  color: var(--accent-primary);
+}
+
+.skill-category-learning {
+  color: var(--ink-primary);
+  background: var(--accent-soft);
+  border-color: var(--accent-primary) !important;
+}
+
+.skill-category-learning .skill-category-head,
+.skill-category-learning ul,
+.skill-category-learning li {
+  border-color: var(--hairline);
+}
+
+.skill-category-learning .skill-category-head span,
+.skill-category-learning > p {
+  color: var(--ink-muted);
+}
+
+.project-card-link,
+.project-detail-actions a,
+.about-next a,
+.experience-next a,
+.skills-next a,
+.projects-next a,
+.achievements-next a,
+.contact-form .form-footer button,
+.copy-email {
+  color: var(--btn-ink);
+  border-color: var(--hairline-strong);
+  background: var(--btn-bg);
+}
+
+.project-detail-actions a,
+.project-card-link {
+  border-radius: var(--radius-control);
+}
+
+.project-detail-hero h1,
+.project-detail-summary,
+.project-detail-section h2,
+.project-detail-section li,
+.project-detail-section strong,
+.contact-email,
+.contact-socials a,
+.certificate-issuer {
+  color: var(--ink-primary);
+}
+
+.project-implementation h2 {
+  color: var(--ink-primary);
+}
+
+.contact-form input,
+.contact-form textarea {
+  color: var(--ink-primary);
+  border-color: var(--hairline);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: inset 0 -2px var(--accent-primary);
+}
+
+.resume-toolbar a,
+.resume-toolbar button {
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+  background: var(--surface-strong);
 }
 
 @media (max-width: 600px) {

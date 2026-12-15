@@ -23,7 +23,7 @@ export function SkillsPage() {
         {skillCategories.map((category) => (
           <article
             className={
-              category.title === 'Learning'
+              category.title === 'Currently learning'
                 ? 'skill-category skill-category-learning'
                 : 'skill-category'
             }
