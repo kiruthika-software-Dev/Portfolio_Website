@@ -15,7 +15,7 @@ const navItems = [
   { label: 'Experience', id: 'experience' },
   { label: 'Skills', id: 'skills' },
   { label: 'Work', id: 'work' },
-  { label: 'Credentials', id: 'certifications' },
+  { label: 'Achievements', id: 'certifications' },
 ]
 
 const mobileDockItems = [
@@ -28,13 +28,7 @@ const mobileDockItems = [
 
 function getRouteBias(pathname: string): number {
   if (pathname === '/') return -1
-  if (pathname.startsWith('/about')) return 0.36
-  if (pathname.startsWith('/experience')) return 0.54
-  if (pathname.startsWith('/skills')) return 0.20
-  if (pathname.startsWith('/projects')) return 0.70
-  if (pathname.startsWith('/achievements')) return 0.84
-  if (pathname.startsWith('/contact') || pathname.startsWith('/resume')) return 0.96
-  return 0.16
+  return 0
 }
 
 type AppShellProps = {
@@ -55,13 +49,7 @@ export function AppShell({ children }: AppShellProps) {
   const [loadPct, setLoadPct] = useState(0)
   const [themeTransitioning, setThemeTransitioning] = useState(false)
   const themeTransitionTimer = useRef<number | null>(null)
-  const [loading, setLoading] = useState(() => {
-    try {
-      return sessionStorage.getItem('portfolio-loaded-v5') !== 'true'
-    } catch {
-      return true
-    }
-  })
+  const [loading, setLoading] = useState(true)
 
   const location = useLocation()
   const navigate = useNavigate()
@@ -148,11 +136,6 @@ export function AppShell({ children }: AppShellProps) {
         completionTimeout = window.setTimeout(() => {
           setLoading(false)
           document.documentElement.classList.remove('portfolio-loading')
-          try {
-            sessionStorage.setItem('portfolio-loaded-v5', 'true')
-          } catch {
-            // optional
-          }
         }, reduceMotion ? 120 : 420)
       }
     }

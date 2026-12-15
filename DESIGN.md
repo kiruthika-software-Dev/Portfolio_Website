@@ -30,8 +30,10 @@ Glacial glass editorial portfolio
 - Asymmetric editorial hero
 - Full-height arctic landscape with dark readability layer
 - Glass 3D visual held in a restrained 20px radius plane
-- Repeated route structure uses clear rail, heading, and content bands
-- Mobile stacks in reading order and removes dense desktop columns
+- Project pages use a readable case study layout with a clear model workflow
+- Experience pages present roles, contributions, and technologies as one record
+- Achievements are grouped into AWS learning and Google Cloud Skills Boost badges
+- Mobile stacks route content in reading order and avoids compressed columns
 
 ## Materials
 
@@ -56,7 +58,8 @@ Glacial glass editorial portfolio
 - 500ms in-view support motion
 - Theme colors crossfade beneath a brief, one-second blur veil; the 3D core blends its theme palette and the segmented indicator uses a reduced-motion-aware, no-bounce slide
 - The mobile dock gives the active destination a stronger surface, heavier label, and one small icon selection motion; reduced motion removes the icon movement
-- The first-load screen holds on completion before its curtain reveal
+- The branded loading screen plays on every document load and holds on completion before its curtain reveal
+- The persistent 3D core returns to its opening pose on non-home routes and follows scroll only on the home page
 - No card-on-card stagger as default
 - Reduced motion removes spatial movement
 

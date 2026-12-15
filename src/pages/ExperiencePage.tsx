@@ -5,101 +5,112 @@ import { profile } from '../data/profile'
 
 export function ExperiencePage() {
   const experience = profile.about.experience
+  const currentRole = experience[0]
 
   return (
     <div className="experience-page">
       <section className="experience-hero">
         <motion.div
-          className="experience-heading"
-          initial={{ opacity: 0, y: 24 }}
+          className="experience-hero-copy"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h1>
-            Software engineering,
-            <span>building toward AI.</span>
-          </h1>
+          <h1>Software engineering experience</h1>
+          <p>
+            Professional work in Python, .NET, and SQL Server, with a focus on
+            enterprise application workflows and data quality.
+          </p>
+          <a className="experience-hero-link" href="#work-history">
+            View work history
+            <ArrowDown size={16} />
+          </a>
         </motion.div>
 
-        <motion.a
-          className="experience-scroll"
-          href="#roles"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.45 }}
-        >
-          View role
-          <ArrowDown size={18} />
-        </motion.a>
+        {currentRole ? (
+          <aside className="experience-hero-facts" aria-label="Current role">
+            <span>Current role</span>
+            <strong>{currentRole.role}</strong>
+            <span>{currentRole.organization}</span>
+            <span>{currentRole.period}</span>
+          </aside>
+        ) : null}
       </section>
 
-      <section className="experience-roles" id="roles">
-        {experience.map((entry) => (
-          <article className="experience-role" key={`${entry.organization}-${entry.role}`}>
-            <div className="role-rail">
-              <span>{entry.period}</span>
-              <span>{entry.location}</span>
-            </div>
+      <section className="experience-roles" id="work-history">
+        <div className="experience-section-heading">
+          <h2>Work history</h2>
+          <p>
+            {experience.length} professional role{experience.length === 1 ? '' : 's'}
+          </p>
+        </div>
 
-            <div
-              className="role-main"
+        <div className="experience-records">
+          {experience.map((entry) => (
+            <article
+              className="experience-record"
+              key={`${entry.organization}-${entry.role}`}
             >
-              <div className="role-header">
+              <header className="experience-record-header">
                 <div>
                   <p>{entry.organization}</p>
-                  <h2>{entry.role}</h2>
+                  <h3>{entry.role}</h3>
                 </div>
-                <span className="employment-type">{entry.employmentType}</span>
-              </div>
-
-              <p className="role-summary">{entry.summary}</p>
-
-              <div className="role-tech">
-                <p>Working stack</p>
-                <div>
-                  {entry.technologies.map((technology) => (
-                    <span key={technology}>{technology}</span>
-                  ))}
+                <div className="experience-record-meta">
+                  <span>{entry.period}</span>
+                  <span>{entry.location}</span>
+                  <span>{entry.employmentType}</span>
                 </div>
-              </div>
+              </header>
 
-              <div className="role-details">
-                <div>
-                  <p className="role-detail-heading">Responsibilities</p>
+              <p className="experience-record-summary">{entry.summary}</p>
+
+              <div className="experience-record-columns">
+                <section>
+                  <h4>Responsibilities</h4>
                   <ul>
                     {entry.responsibilities?.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </div>
+                </section>
 
-                <div>
-                  <p className="role-detail-heading">Contributions</p>
+                <section>
+                  <h4>Contributions</h4>
                   <ul>
                     {entry.contributions?.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </div>
+                </section>
               </div>
 
               {entry.achievements?.length ? (
-                <div className="role-achievements">
-                  <p className="role-detail-heading">Professional growth</p>
+                <section className="experience-growth">
+                  <h4>Professional growth</h4>
                   {entry.achievements.map((item) => (
                     <p key={item}>{item}</p>
                   ))}
-                </div>
+                </section>
               ) : null}
-            </div>
-          </article>
-        ))}
+
+              <div className="experience-technologies">
+                <h4>Technologies</h4>
+                <ul>
+                  {entry.technologies.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="experience-next">
-        <h2>More roles and verified outcomes belong here next.</h2>
+        <h2>Machine learning project</h2>
         <Link to="/projects">
-          Explore projects
+          View project
           <ArrowUpRight size={20} />
         </Link>
       </section>

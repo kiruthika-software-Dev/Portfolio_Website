@@ -9,6 +9,7 @@ import {
   resumePdfUrl,
   skillCategories,
 } from '../data/profile'
+import { submitContactMessage } from '../services/contactSubmission'
 
 const enter = {
   initial: { opacity: 0, y: 18 },
@@ -21,6 +22,11 @@ export function HomePage() {
   const [name, setName] = useState('')
   const [senderEmail, setSenderEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [submissionState, setSubmissionState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [submissionStatus, setSubmissionStatus] = useState('')
+  const sheetEndpointConfigured = Boolean(
+    import.meta.env.VITE_GOOGLE_SHEETS_WEB_APP_URL?.trim(),
+  )
 
   const featuredProject = projects[0]
   const currentExp = profile.about.experience[0]
@@ -28,15 +34,40 @@ export function HomePage() {
   const awsCert = certifications.find((c) => c.issuer.includes('Amazon'))
   const gcpCerts = certifications.filter((c) => !c.issuer.includes('Amazon'))
 
-  const handleDraftSubmit = (e: FormEvent) => {
+  const handleContactSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const subject = encodeURIComponent(
-      name ? `Portfolio inquiry from ${name}` : 'Portfolio inquiry',
-    )
-    const body = encodeURIComponent(
-      `${message || `Hi ${profile.name},`}\n\n${name ? `${name}` : ''}${senderEmail ? `\n${senderEmail}` : ''}`,
-    )
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+    if (submissionState === 'submitting') return
+
+    const form = e.currentTarget
+    if (!form.reportValidity()) return
+
+    const data = new FormData(form)
+    const senderName = String(data.get('name') ?? '').trim()
+    setSubmissionState('submitting')
+    setSubmissionStatus('Saving your message…')
+
+    try {
+      await submitContactMessage({
+        name: senderName,
+        email: String(data.get('email') ?? '').trim(),
+        subject: `Portfolio inquiry from ${senderName}`,
+        message: String(data.get('message') ?? '').trim(),
+        website: String(data.get('website') ?? ''),
+      })
+      setSubmissionState('success')
+      setSubmissionStatus('Your message was saved to the Google Sheet.')
+      form.reset()
+      setName('')
+      setSenderEmail('')
+      setMessage('')
+    } catch (error) {
+      setSubmissionState('error')
+      setSubmissionStatus(
+        error instanceof Error
+          ? error.message
+          : 'Could not save your message. Please email me directly.',
+      )
+    }
   }
 
   return (
@@ -244,26 +275,32 @@ export function HomePage() {
         </motion.div>
       </section>
 
-      {/* 07 — Credentials */}
+      {/* 07 — Achievements */}
       <section className="us-section us-certs" id="certifications">
         <motion.div className="us-wide" {...enter}>
           <div className="us-section-head">
             <div className="us-section-index">06</div>
-            <h2 className="us-h2">Credentials</h2>
+            <h2 className="us-h2">Achievements</h2>
+            <p className="us-achievement-intro">
+              Cloud learning milestones from Amazon Web Services and Google Cloud Skills Boost.
+            </p>
           </div>
 
           {awsCert ? (
             <div className="us-featured-cert">
               <div>
-                <span className="us-label">Amazon Web Services</span>
                 <h3>{awsCert.title}</h3>
+                <p>{awsCert.issuer}</p>
               </div>
               <span className="us-mono">{awsCert.issued}</span>
             </div>
           ) : null}
 
-          <div className="us-cert-group-label">
-            Google Cloud Skills Boost — {gcpCerts.length} badges (2023)
+          <div className="us-cert-group-heading">
+            <h3 className="us-cert-group-label">Google Cloud Skills Boost</h3>
+            <p className="us-cert-group-note">
+              {gcpCerts.length} skill badges earned in 2023
+            </p>
           </div>
 
           <div className="us-cert-list">
@@ -315,14 +352,30 @@ export function HomePage() {
               </div>
             </div>
 
-            <form className="us-form" onSubmit={handleDraftSubmit}>
+            <form
+              className="us-form"
+              onSubmit={handleContactSubmit}
+              aria-busy={submissionState === 'submitting'}
+            >
+              <input
+                className="contact-honeypot"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <div className="us-form-pair">
                 <label className="us-field">
                   <span>Name</span>
                   <input
                     type="text"
+                    name="name"
                     placeholder="Your name"
                     value={name}
+                    maxLength={100}
+                    required
+                    disabled={submissionState === 'submitting'}
                     onChange={(e) => setName(e.target.value)}
                   />
                 </label>
@@ -330,8 +383,12 @@ export function HomePage() {
                   <span>Email</span>
                   <input
                     type="email"
+                    name="email"
                     placeholder="you@company.com"
                     value={senderEmail}
+                    maxLength={160}
+                    required
+                    disabled={submissionState === 'submitting'}
                     onChange={(e) => setSenderEmail(e.target.value)}
                   />
                 </label>
@@ -339,17 +396,38 @@ export function HomePage() {
               <label className="us-field">
                 <span>Message</span>
                 <textarea
+                  name="message"
                   rows={4}
                   placeholder="Role, team, or project details"
                   value={message}
+                  maxLength={3000}
+                  required
+                  disabled={submissionState === 'submitting'}
                   onChange={(e) => setMessage(e.target.value)}
                 />
               </label>
+              {sheetEndpointConfigured ? (
+                <p className="us-form-note">
+                  Your contact details and message are saved in a private Google Sheet for follow-up.
+                </p>
+              ) : null}
               <div className="us-form-foot">
-                <button type="submit" className="us-btn-primary">
-                  Open email draft
+                <button
+                  type="submit"
+                  className="us-btn-primary"
+                  disabled={submissionState === 'submitting'}
+                >
+                  {submissionState === 'submitting' ? 'Saving message' : 'Send message'}
                   <ArrowUpRight size={16} strokeWidth={1.6} />
                 </button>
+                <p
+                  className="us-form-status"
+                  data-state={submissionState}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {submissionStatus}
+                </p>
               </div>
             </form>
           </div>

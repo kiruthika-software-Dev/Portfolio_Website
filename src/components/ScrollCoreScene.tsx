@@ -37,6 +37,10 @@ function CoreRig({ scrollRef, pointerRef, routeBias, theme }: CoreRigProps) {
   const particlesRef = useRef<Points>(null)
   const currentProgress = useRef(0)
   const lightMix = useRef(isDark ? 0 : 1)
+  useEffect(() => {
+    if (routeBias >= 0) currentProgress.current = routeBias
+  }, [routeBias])
+
   const palette = useMemo(
     () => ({
       dark: {

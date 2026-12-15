@@ -39,6 +39,8 @@ jobs:
         run: npm ci
 
       - name: Build website
+        env:
+          VITE_GOOGLE_SHEETS_WEB_APP_URL: ${{ vars.VITE_GOOGLE_SHEETS_WEB_APP_URL }}
         run: npm run build
 
       - name: Support direct links to portfolio pages

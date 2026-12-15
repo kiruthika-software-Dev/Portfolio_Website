@@ -28,7 +28,9 @@ Recruiters and engineering teams browse on desktop or mobile, review experience 
 - React, TypeScript, Vite, React Router, Motion, and React Three Fiber.
 - Centralized verified profile and project data.
 - No fabricated employers, employers beyond the supplied record, project metrics, screenshots, or client outcomes.
-- Contact form prepares an email draft; it does not claim server-side submission.
+- Contact forms submit name, email, subject, and message to a private Google Sheet
+  through the owner's Google Apps Script web app; direct email links remain available.
+- The form reports success only after Apps Script confirms the message was saved.
 - Resume PDF is externally hosted by the user.
 
 ## Brand Commitments

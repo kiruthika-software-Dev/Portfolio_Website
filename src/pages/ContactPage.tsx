@@ -4,14 +4,20 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Copy, Check } from 'lucide-react'
 import { profile } from '../data/profile'
 import { MotionButton } from '../components/MotionControls'
+import { submitContactMessage } from '../services/contactSubmission'
 
 export function ContactPage() {
   const [status, setStatus] = useState('')
   const [copied, setCopied] = useState(false)
-  const [submitState, setSubmitState] = useState<'idle' | 'preparing'>('idle')
+  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const sheetEndpointConfigured = Boolean(
+    import.meta.env.VITE_GOOGLE_SHEETS_WEB_APP_URL?.trim(),
+  )
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (submitState === 'submitting') return
+
     const form = event.currentTarget
 
     if (!form.reportValidity()) {
@@ -20,18 +26,28 @@ export function ContactPage() {
     }
 
     const data = new FormData(form)
-    const name = String(data.get('name') ?? '')
-    const email = String(data.get('email') ?? '')
-    const subject = String(data.get('subject') ?? '')
-    const message = String(data.get('message') ?? '')
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`
-    const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setSubmitState('submitting')
+    setStatus('Saving your message…')
 
-    setSubmitState('preparing')
-    setStatus('Opening your email app with a prepared draft.')
-    window.setTimeout(() => {
-      window.location.href = mailto
-    }, 220)
+    try {
+      await submitContactMessage({
+        name: String(data.get('name') ?? '').trim(),
+        email: String(data.get('email') ?? '').trim(),
+        subject: String(data.get('subject') ?? '').trim(),
+        message: String(data.get('message') ?? '').trim(),
+        website: String(data.get('website') ?? ''),
+      })
+      setSubmitState('success')
+      setStatus('Your message was saved to the Google Sheet.')
+      form.reset()
+    } catch (error) {
+      setSubmitState('error')
+      setStatus(
+        error instanceof Error
+          ? error.message
+          : 'Could not save your message. Please email me directly.',
+      )
+    }
   }
 
   async function copyEmail() {
@@ -112,8 +128,23 @@ export function ContactPage() {
         <form
           className="contact-form"
           onSubmit={handleSubmit}
+          aria-busy={submitState === 'submitting'}
         >
           <p className="contact-detail-label">Compose</p>
+
+          {sheetEndpointConfigured ? (
+            <p className="contact-form-note">
+              Your contact details and message are saved in a private Google Sheet for follow-up.
+            </p>
+          ) : null}
+          <input
+            className="contact-honeypot"
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
 
           <label>
             <span>Name</span>
@@ -124,6 +155,7 @@ export function ContactPage() {
               required
               maxLength={100}
               placeholder="Your name"
+              disabled={submitState === 'submitting'}
             />
           </label>
 
@@ -136,6 +168,7 @@ export function ContactPage() {
               required
               maxLength={160}
               placeholder="you@example.com"
+              disabled={submitState === 'submitting'}
             />
           </label>
 
@@ -147,6 +180,7 @@ export function ContactPage() {
               required
               maxLength={160}
               placeholder="What would you like to discuss?"
+              disabled={submitState === 'submitting'}
             />
           </label>
 
@@ -158,32 +192,38 @@ export function ContactPage() {
               maxLength={3000}
               rows={6}
               placeholder="A short description of the role, project, or question"
+              disabled={submitState === 'submitting'}
             />
           </label>
 
           <div className="form-footer">
             <MotionButton
               type="submit"
-              animate={{ width: submitState === 'preparing' ? 220 : 190 }}
+              disabled={submitState === 'submitting'}
+              animate={{ width: submitState === 'submitting' ? 220 : 190 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
               <AnimatePresence mode="wait" initial={false}>
-                {submitState === 'preparing' ? (
-                  <motion.span key="prepare" initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -3 }} transition={{ duration: 0.12 }}>
-                    Opening email
+                {submitState === 'submitting' ? (
+                  <motion.span key="submitting" initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -3 }} transition={{ duration: 0.12 }}>
+                    Saving message
                     <ArrowUpRight size={18} />
                   </motion.span>
                 ) : (
                   <motion.span key="idle" initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -3 }} transition={{ duration: 0.12 }}>
-                    Prepare email
+                    Send message
                     <ArrowUpRight size={18} />
                   </motion.span>
                 )}
               </AnimatePresence>
             </MotionButton>
-            <p className="form-status" role="status" aria-live="polite">
-              {status ||
-                'This form prepares an email draft in your email application.'}
+            <p
+              className="form-status"
+              data-state={submitState}
+              role="status"
+              aria-live="polite"
+            >
+              {status || 'Use this form to send a message.'}
             </p>
           </div>
         </form>
